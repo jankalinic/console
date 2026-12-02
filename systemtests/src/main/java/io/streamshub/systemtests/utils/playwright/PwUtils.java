@@ -665,6 +665,29 @@ public class PwUtils {
         screenshot(tcc, "login-oidc-success");
     }
 
+    /**
+     * Logs into the StreamsHub Console using a user authenticated by the operator-managed
+     * Dex identity broker (e.g. backed by an LDAP directory via {@code spec.security.ldap}).
+     *
+     * @param tcc the {@link TestCaseConfig} containing the Playwright page and Kafka context
+     * @param username the Dex-backed username to log in with
+     * @param password the password to log in with
+     */
+    public static void loginWithLdapUser(TestCaseConfig tcc, String username, String password) {
+        final String baseUrl = PwPageUrls.getConsoleUrl(tcc);
+        LOGGER.info("Logging in to the Console with URL: {}", baseUrl);
+        navigate(tcc, baseUrl);
+        waitForLocatorVisible(tcc, CssSelectors.LOGIN_DEX_USERNAME_INPUT);
+        // Login with user
+        waitForLocatorAndFill(tcc, CssSelectors.LOGIN_DEX_USERNAME_INPUT, username);
+        waitForLocatorAndFill(tcc, CssSelectors.LOGIN_DEX_PASSWORD_INPUT, password);
+        waitForLocatorAndClick(tcc, CssSelectors.LOGIN_DEX_SIGN_IN_BUTTON);
+        // Wait for redirect to overview page
+        waitForUrl(tcc, baseUrl, true);
+        LOGGER.info("Successfully logged into Console");
+        screenshot(tcc, "login-ldap-success");
+    }
+
     public static void logoutUser(TestCaseConfig tcc, String userName, boolean https) {
         logoutUser(tcc, userName, https, false);
     }

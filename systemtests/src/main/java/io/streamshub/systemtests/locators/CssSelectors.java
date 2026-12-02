@@ -41,6 +41,19 @@ public class CssSelectors {
         .withElementButton().withId("kc-login")
         .build();
 
+    // Dex (its login form has no form/container id, so these are top-level)
+    public static final String LOGIN_DEX_USERNAME_INPUT = new CssBuilder()
+        .withElementInput().withId("login")
+        .build();
+
+    public static final String LOGIN_DEX_PASSWORD_INPUT = new CssBuilder()
+        .withElementInput().withId("password")
+        .build();
+
+    public static final String LOGIN_DEX_SIGN_IN_BUTTON = new CssBuilder()
+        .withElementButton().withId("submit-login")
+        .build();
+
     // ----------------------------
     // Page contents
     // ----------------------------
